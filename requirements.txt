@@ -1,0 +1,5 @@
+mcp>=2.0,<3
+ddgs>=9
+httpx>=0.25
+beautifulsoup4>=4.12
+pytest>=7

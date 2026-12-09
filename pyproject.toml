@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "local-agent-tools-mcp"
+version = "0.1.0"
+description = "A small MCP server that gives local LLMs tools: web search (DuckDuckGo, no API key), fetch URL as text, and a safe calculator."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "shapenlone" }]
+keywords = ["mcp", "model-context-protocol", "llm", "local-llm", "tool-calling", "koboldcpp", "llama.cpp", "cherry-studio"]
+dependencies = [
+  "mcp>=2.0,<3",
+  "ddgs>=9",
+  "httpx>=0.25",
+  "beautifulsoup4>=4.12",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7"]
+
+[project.scripts]
+local-agent-tools-mcp = "local_agent_tools.server:main"
+local-agent-demo = "local_agent_tools.agent_demo:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
