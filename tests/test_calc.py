@@ -45,6 +45,8 @@ def test_valid(expr, expected):
     "a" * 300,
     "sqrt(x=4)",
     "abs.__call__(1)",
+    "(-8) ** 0.5",
+    "(-1) ^ (1/3)",
 ])
 def test_rejected(expr):
     with pytest.raises(CalcError):

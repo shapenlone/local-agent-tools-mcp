@@ -42,6 +42,9 @@ _CONSTS = {"pi": math.pi, "e": math.e, "tau": math.tau}
 
 
 def _check_size(value: Any) -> Any:
+    if isinstance(value, complex):
+        # e.g. (-8) ** 0.5 -- Python silently returns a complex number here
+        raise CalcError("result is not a real number")
     if isinstance(value, (int, float)) and not isinstance(value, bool):
         if isinstance(value, float) and (math.isnan(value) or math.isinf(value)):
             raise CalcError("result is not a finite number")
