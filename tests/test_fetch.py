@@ -27,7 +27,8 @@ def test_truncate():
 @pytest.mark.parametrize("url", [
     "ftp://example.com/x", "file:///etc/passwd", "javascript:alert(1)", "http://127.0.0.1:8080/",
     "http://localhost/", "http://192.168.1.1/", "http://10.0.0.5/", "http://169.254.169.254/latest/meta-data/",
-    "http://[::1]/", "http:///nohost",
+    "http://[::1]/", "http:///nohost", "http://100.64.0.1/", "http://100.100.100.100/",
+    "http://[::ffff:127.0.0.1]/", "http://[::ffff:100.64.0.1]/",
 ])
 def test_check_url_blocks(url):
     with pytest.raises(FetchError):

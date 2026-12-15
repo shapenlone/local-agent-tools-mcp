@@ -21,6 +21,10 @@ USER_AGENT = "local-agent-tools-mcp/0.1 (+https://github.com/shapenlone/local-ag
 # range and resolve the real host remotely, so a *hostname* resolving into it is not a LAN target.
 _FAKE_IP_NET = ipaddress.ip_network("198.18.0.0/15")
 
+# Carrier-grade NAT / shared address space (RFC 6598). Python does not flag it as private, but it is
+# where Tailscale and many ISP/home-lab setups put internal hosts (e.g. 100.100.100.100), so block it too.
+_SHARED_NET = ipaddress.ip_network("100.64.0.0/10")
+
 
 class FetchError(ValueError):
     pass
@@ -57,7 +61,10 @@ def check_url(url: str, allow_private: Optional[bool] = None, resolve: bool = Tr
             raise FetchError(f"cannot resolve host: {host}")
         infos = [ip for ip in infos if ip not in _FAKE_IP_NET]  # see _FAKE_IP_NET
     for ip in infos:
-        if ip.is_private or ip.is_loopback or ip.is_link_local or ip.is_reserved or ip.is_multicast or ip.is_unspecified:
+        if ip.version == 6 and ip.ipv4_mapped:
+            ip = ip.ipv4_mapped  # judge ::ffff:a.b.c.d by its IPv4 address
+        if (ip.is_private or ip.is_loopback or ip.is_link_local or ip.is_reserved or ip.is_multicast
+                or ip.is_unspecified or ip in _SHARED_NET):
             raise FetchError("refusing to fetch private/local addresses (set LAT_ALLOW_PRIVATE=1 to allow)")
     return parsed.geturl()
 
